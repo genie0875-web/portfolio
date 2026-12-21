@@ -5,6 +5,7 @@ import { PortfolioView } from "./views/PortfolioView";
 import { AdminView } from "./views/AdminView";
 import { SortView } from "./views/SortView";
 import ManageView from "./views/ManageView"; // ← 추가
+import { withAdminGuard } from "./components/AdminGuard";
 
 export const router = createBrowserRouter([
   {
@@ -17,14 +18,14 @@ export const router = createBrowserRouter([
   },
   {
     path: "/admin",
-    Component: AdminView,
+    Component: withAdminGuard(AdminView),
   },
   {
     path: "/sort",
-    Component: SortView,
+    Component: withAdminGuard(SortView),
   },
   {
     path: "/manage",       // ← 추가
-    Component: ManageView,
+    Component: withAdminGuard(ManageView),
   },
 ]);
